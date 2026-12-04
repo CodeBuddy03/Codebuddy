@@ -12,16 +12,8 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  let payload = req.body;
-  if (typeof payload === "string") {
-    try {
-      payload = JSON.parse(payload);
-    } catch (error) {
-      payload = null;
-    }
-  }
-
-  const result = await core.processInquiry(payload);
+  // Vercel may hand over a parsed object or the raw body string.
+  const result = await core.processInquiry(req.body);
 
   res.setHeader("Cache-Control", "no-store");
   res.status(result.status).json(result.body);

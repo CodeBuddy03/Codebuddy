@@ -16,7 +16,7 @@ export default async function handler(request) {
 
   let payload;
   try {
-    payload = await request.json();
+    payload = await request.text();
   } catch (error) {
     payload = null;
   }
